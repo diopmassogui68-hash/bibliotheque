@@ -12,8 +12,13 @@ SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-bibliotheque-tp-drf-s
 DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 ALLOWED_HOSTS = ['*']
 
+# ─── Fix CSRF pour Railway ────────────────────────────────────────────────────
+CSRF_TRUSTED_ORIGINS = [
+    'https://web-production-3ba3d.up.railway.app',
+    'https://*.railway.app',
+]
+
 INSTALLED_APPS = [
-    # Unfold DOIT être avant django.contrib.admin
     'unfold',
     'unfold.contrib.filters',
     'unfold.contrib.forms',
@@ -32,6 +37,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',   # ← fix CSS statiques
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -84,15 +90,19 @@ TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_TZ = True
 
+# ─── Fix CSS statiques (WhiteNoise) ──────────────────────────────────────────
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# ─── Unfold Admin Premium ─────────────────────────────────────────────────────
+# ─── Unfold Admin ─────────────────────────────────────────────────────────────
 UNFOLD = {
     "SITE_TITLE": "Bibliothèque Admin",
     "SITE_HEADER": "📚 Bibliothèque",
     "SITE_SUBHEADER": "Système de gestion",
+    "DASHBOARD_CALLBACK": "api.dashboard.dashboard_callback",
     "SITE_DROPDOWN": [
         {
             "title": "Documentation API",
@@ -105,7 +115,7 @@ UNFOLD = {
             "icon": "api",
         },
     ],
-    "THEME": "dark",                # "dark" ou "light"
+    "THEME": "dark",
     "COLORS": {
         "primary": {
             "50":  "250 245 255",
@@ -144,6 +154,7 @@ UNFOLD = {
                         "title": "Livres",
                         "icon": "menu_book",
                         "link": "/admin/api/livre/",
+                        "badge": "api.dashboard.badge_livres_indispo",
                     },
                     {
                         "title": "Auteurs",
@@ -159,6 +170,7 @@ UNFOLD = {
                         "title": "Emprunts",
                         "icon": "swap_horiz",
                         "link": "/admin/api/emprunt/",
+                        "badge": "api.dashboard.badge_emprunts_encours",
                     },
                     {
                         "title": "Profils Lecteurs",
@@ -187,7 +199,6 @@ UNFOLD = {
     },
 }
 
-# ─── Django REST Framework ────────────────────────────────────────────────────
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
         'rest_framework_simplejwt.authentication.JWTAuthentication',
