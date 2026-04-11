@@ -102,7 +102,6 @@ UNFOLD = {
     "SITE_TITLE": "Bibliothèque Admin",
     "SITE_HEADER": "📚 Bibliothèque",
     "SITE_SUBHEADER": "Système de gestion",
-    "DASHBOARD_CALLBACK": "api.dashboard.dashboard_callback",
     "SITE_DROPDOWN": [
         {
             "title": "Documentation API",
@@ -154,7 +153,6 @@ UNFOLD = {
                         "title": "Livres",
                         "icon": "menu_book",
                         "link": "/admin/api/livre/",
-                        "badge": "api.dashboard.badge_livres_indispo",
                     },
                     {
                         "title": "Auteurs",
@@ -170,7 +168,6 @@ UNFOLD = {
                         "title": "Emprunts",
                         "icon": "swap_horiz",
                         "link": "/admin/api/emprunt/",
-                        "badge": "api.dashboard.badge_emprunts_encours",
                     },
                     {
                         "title": "Profils Lecteurs",
