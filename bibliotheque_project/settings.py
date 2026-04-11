@@ -105,7 +105,7 @@ UNFOLD = {
     "SITE_DROPDOWN": [
         {
             "title": "Documentation API",
-            "link": "/api/schema/swagger-ui/",
+            "link": "/api/docs/",
             "icon": "description",
         },
         {
